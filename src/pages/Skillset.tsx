@@ -1,21 +1,49 @@
 // import React from 'react';
 
-import { IMGS, IMGS_LOGOS } from '../configs/img-index';
+import { IMGS_LOGOS } from '../configs/img-index';
 import { Languages } from '../configs/language';
 import './index.css';
-import { FaLinkedin } from 'react-icons/fa6';
-import { MdEmail } from 'react-icons/md';
-import { FaGithub } from 'react-icons/fa';
-import { Tooltip } from '@mui/material';
-import { LinkEnum } from '../enums/link.enum';
+import { fontConfig } from '../configs/font-config';
 
 interface Props {
-  openWebsite: (link: string) => void;
   language: string;
+}
+
+interface SkillGroup {
+  label: { en: string; th: string };
+  items: string[];
 }
 
 function Skillset(props: Props) {
   const { language } = props;
+
+  // Every item below comes from existing experience, project, or about content.
+  const skillGroups: SkillGroup[] = [
+    {
+      label: { en: 'Languages', th: 'ภาษาโปรแกรม' },
+      items: ['JavaScript', 'TypeScript'],
+    },
+    {
+      label: { en: 'Front End', th: 'Front End' },
+      items: ['React', 'Vue', 'Redux', 'Tailwind CSS', 'Bootstrap', 'MUI', 'Vite', 'Lottie', 'Axios'],
+    },
+    {
+      label: { en: 'Back End', th: 'Back End' },
+      items: ['Nest.js', 'Node.js', 'Express', 'Socket.io', 'SSE', 'JWT', 'TypeORM', 'Sequelize', 'PM2'],
+    },
+    {
+      label: { en: 'Databases', th: 'ฐานข้อมูล' },
+      items: ['PostgreSQL', 'MySQL'],
+    },
+    {
+      label: { en: 'Cloud & DevOps', th: 'คลาวด์ & DevOps' },
+      items: ['Microsoft Azure', 'Docker', 'Nginx', 'Ubuntu 20.04'],
+    },
+    {
+      label: { en: 'Monitoring & Analysis', th: 'ตรวจสอบ & วิเคราะห์' },
+      items: ['KQL', 'Log Analysis', 'Alert Systems', 'Elastic Stack (ELK)'],
+    },
+  ];
 
   const tools = [
     { name: 'VS Code', icon: IMGS_LOGOS.vsCode },
@@ -24,78 +52,51 @@ function Skillset(props: Props) {
     { name: 'Git', icon: IMGS_LOGOS.gitH },
     { name: 'DBeaver', icon: IMGS_LOGOS.dbEaver },
     { name: 'Figma', icon: IMGS_LOGOS.figma },
+    { name: 'Soutree', icon: IMGS_LOGOS.soutreeLogo },
   ];
 
   return (
-    <section className="py-24 px-10 max-w-[1100px] mx-auto border-t border-gray-100">
-      <p className="section-label">{language === Languages.EN ? 'Tools' : 'เครื่องมือ'}</p>
-      <h2 className="section-title">
+    <section id="skills" className="py-24 px-10 max-w-[1100px] mx-auto border-t border-gray-100">
+      <p className={`section-label ${fontConfig.getLabel(language)}`}>{language === Languages.EN ? 'Expertise' : 'ความเชี่ยวชาญ'}</p>
+      <h2 className={`section-title ${fontConfig.getTitle(language)}`}>
         {language === Languages.EN ? (
-          <>Specialized<br /><em className="not-italic text-gray-400">Skillset</em></>
+          <>
+            Specialized<br />
+            <em className="not-italic text-gray-500">Skillset</em>
+          </>
         ) : (
-          <>ทักษะความเชี่ยวชาญ<br /><em className="not-italic text-gray-400">เครื่องมือ</em></>
+          <>
+            ทักษะเฉพาะทาง<br />
+            <em className="not-italic text-gray-500">และเครื่องมือ</em>
+          </>
         )}
       </h2>
 
-      <div className="flex flex-wrap justify-center gap-12 mb-24 opacity-60 grayscale hover:grayscale-0 transition-all duration-700">
-        {tools.map((tool) => (
-          <img 
-            key={tool.name} 
-            src={tool.icon} 
-            alt={tool.name} 
-            className="h-10 w-auto object-contain hover:scale-110 transition-transform" 
-          />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10 mb-20">
+        {skillGroups.map((group) => (
+          <div key={group.label.en}>
+            <h3 className="text-[11px] font-medium tracking-[0.15em] uppercase text-gray-500 mb-4">
+              {group.label[language === Languages.EN ? 'en' : 'th']}
+            </h3>
+            <ul className="flex flex-wrap gap-2 list-none m-0 p-0">
+              {group.items.map((item) => (
+                <li
+                  key={item}
+                  className={`px-3 py-1.5 bg-gray-50 rounded-full ${fontConfig.getBadge(language)} text-gray-600 tracking-wide transition-colors hover:bg-gray-100`}
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-gray-50 rounded-3xl p-10 md:p-16">
-        <div className="order-2 md:order-1">
-          <h3 className="font-serif text-3xl mb-6">
-            {language === Languages.EN ? 'Let\'s build something together.' : 'มาสร้างสรรค์ผลงานด้วยกัน'}
-          </h3>
-          <p className="text-gray-500 mb-8 max-w-sm">
-            {language === Languages.EN 
-              ? 'I\'m always open to new opportunities and interesting projects.' 
-              : 'ผมเปิดรับโอกาสใหม่ๆ และโปรเจกต์ที่น่าสนใจเสมอ'}
-          </p>
-          
-          <div className="flex gap-4">
-            <Tooltip title="LinkedIn">
-              <button 
-                onClick={() => props.openWebsite(LinkEnum.LinkedIn)}
-                className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white transition-all"
-              >
-                <FaLinkedin size={20} />
-              </button>
-            </Tooltip>
-            <Tooltip title="GitHub">
-              <button 
-                onClick={() => props.openWebsite(LinkEnum.Git)}
-                className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white transition-all"
-              >
-                <FaGithub size={20} />
-              </button>
-            </Tooltip>
-            <Tooltip title="Email">
-              <a 
-                href={`mailto:${LinkEnum.Email}`}
-                className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white transition-all"
-              >
-                <MdEmail size={22} />
-              </a>
-            </Tooltip>
-          </div>
-        </div>
-        
-        <div className="order-1 md:order-2 flex justify-center md:justify-end">
-          <div className="relative w-full max-w-[300px] aspect-square rounded-2xl overflow-hidden shadow-2xl">
-            <img 
-              src={IMGS.profileW} 
-              alt="Contact" 
-              className="w-full h-full object-cover" 
-            />
-          </div>
-        </div>
+      <p className={`section-label ${fontConfig.getLabel(language)} mb-8`}>{language === Languages.EN ? 'Daily Tools' : 'เครื่องมือประจำวัน'}</p>
+      <div className="flex flex-wrap justify-center gap-10 md:gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-700">
+        {tools.map((tool) => (
+          <img key={tool.name} src={tool.icon} alt={tool.name} title={tool.name} className="h-9 w-auto object-contain hover:scale-110 transition-transform" />
+        ))}
       </div>
     </section>
   );

@@ -16,11 +16,11 @@ function AboutMe(props: Props) {
       <h2 className={`section-title ${fontConfig.getTitle(language)}`}>
         {language === Languages.EN ? (
           <>
-            About<br /><em className="not-italic text-gray-400">Me</em>
+            About<br /><em className="not-italic text-gray-500">Me</em>
           </>
         ) : (
           <>
-            เกี่ยวกับ<br /><em className="not-italic text-gray-400">ฉัน</em>
+            เกี่ยวกับ<br /><em className="not-italic text-gray-500">ฉัน</em>
           </>
         )}
       </h2>
@@ -38,21 +38,27 @@ function AboutMe(props: Props) {
           <p className={`${fontConfig.getExpCompany(language)} font-light leading-relaxed text-gray-700 mb-10 tracking-[-0.1px]`}>
             {language === Languages.EN ? (
               <>
-                I'm Watcharachai, a Full-Stack Developer and Programmer Analyst based in Bangkok.
-                I believe great software is like great design — it should be invisible and just work.
-                I obsess over the details that make digital products feel natural, efficient, and reliable.
+                I'm Watcharachai, a Full-Stack Developer and Programmer Analyst based in Bangkok, proficient in JavaScript and
+                TypeScript — Nest.js for Back End and React/Vue for Front End.
                 <br /><br />
-                My process begins with analytical thinking: understanding the core problem before writing a single line of code.
-                I bridge the gap between complex back-end logic and intuitive front-end interfaces.
+                I believe great software is like great design — it should be invisible and just work.
+                I obsess over the details that make digital products feel natural, efficient, and reliable,
+                and my process begins with analytical thinking: understanding the core problem before writing a single line of code.
+                <br /><br />
+                On the platform side I work daily with Microsoft Azure, KQL, Log Analysis, Alert Systems, and Elastic Stack (ELK),
+                while continuously sharpening my skills to keep up with the industry.
               </>
             ) : (
               <>
-                ผมชื่อวัชระชัย เป็น Full-Stack Developer และ Programmer Analyst ในกรุงเทพฯ
+                ผมชื่อวัชระชัย เป็น Full-Stack Developer และ Programmer Analyst ในกรุงเทพฯ เชี่ยวชาญ JavaScript และ TypeScript,
+                Nest.js สำหรับ Back End และ React/Vue สำหรับ Front End
+                <br /><br />
                 ผมเชื่อว่าซอฟต์แวร์ที่ดีก็เหมือนกับงานออกแบบที่ดี คือควรจะเรียบง่ายและทำงานได้อย่างไร้ที่ติ
                 ผมให้ความสำคัญกับรายละเอียดที่ช่วยให้ผลิตภัณฑ์ดิจิทัลใช้งานง่าย มีประสิทธิภาพ และเชื่อถือได้
-                <br /><br />
                 กระบวนการทำงานของผมเริ่มจากการคิดวิเคราะห์: เข้าใจปัญหาหลักก่อนที่จะเริ่มเขียนโค้ด
-                ผมเชื่อมโยงระหว่างตรรกะฝั่ง Back-end ที่ซับซ้อนและอินเทอร์เฟซฝั่ง Front-end ที่ใช้งานง่ายเข้าด้วยกัน
+                <br /><br />
+                ผมมีประสบการณ์ในการใช้งาน Microsoft Azure, KQL, Log Analysis, Alert Systems และ Elastic Stack (ELK)
+                และผมมุ่งมั่นที่จะพัฒนาทักษะของตัวเองอย่างต่อเนื่องเพื่อตอบสนองต่อการเปลี่ยนแปลงของอุตสาหกรรม
               </>
             )}
           </p>
@@ -65,7 +71,7 @@ function AboutMe(props: Props) {
             ].map((skill) => (
               <span
                 key={skill}
-                className={`px-4.5 py-2 bg-gray-50 rounded-full ${fontConfig.getBadge(language)} text-gray-600 tracking-wide hover:bg-gray-100 transition-colors`}
+                className={`px-4 py-2 bg-gray-50 rounded-full ${fontConfig.getBadge(language)} text-gray-600 tracking-wide hover:bg-gray-100 transition-colors`}
               >
                 {skill}
               </span>

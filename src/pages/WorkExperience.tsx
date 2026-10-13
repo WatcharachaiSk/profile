@@ -194,14 +194,14 @@ function WorkExperience(props: Props) {
           <p className={`section-label ${fontConfig.getLabel(language)}`}>{language === Languages.EN ? 'Background' : 'ประวัติการทำงาน'}</p>
           <h2 className={`section-title ${fontConfig.getTitle(language)}`}>
             {language === Languages.EN ? (
-              <>Work<br /><em className="not-italic text-gray-400">Experience</em></>
+              <>Work<br /><em className="not-italic text-gray-500">Experience</em></>
             ) : (
-              <>ประสบการณ์<br /><em className="not-italic text-gray-400">การทำงาน</em></>
+              <>ประสบการณ์<br /><em className="not-italic text-gray-500">การทำงาน</em></>
             )}
           </h2>
         </div>
         <div className="hidden sm:block text-right mb-4">
-          <p className="text-[11px] uppercase tracking-widest text-gray-400 font-medium">
+          <p className="text-[11px] uppercase tracking-widest text-gray-500 font-medium">
             {language === Languages.EN ? 'Total Experience' : 'ประสบการณ์รวม'}
           </p>
           <p className="text-2xl font-serif">
@@ -221,7 +221,7 @@ function WorkExperience(props: Props) {
                 {exp.duration[langKey]}
               </span>
               <div className="flex items-center gap-2">
-                <span className={`px-2.5 py-1 bg-gray-100 rounded-full ${fontConfig.getBadge(language)} text-gray-500 font-medium uppercase tracking-wider`}>
+                <span className={`px-2.5 py-1 bg-gray-100 rounded-full ${fontConfig.getBadge(language)} text-gray-600 font-medium uppercase tracking-wider`}>
                   {exp.badge[langKey]}
                 </span>
               </div>
@@ -244,7 +244,7 @@ function WorkExperience(props: Props) {
               <ul className="flex flex-col gap-2.5 my-2">
                 {exp.bullets.map((bullet, i) => (
                   <li key={i} className={`${fontConfig.getExpBullet(language)} text-gray-600 flex gap-3 leading-relaxed`}>
-                    <span className="text-gray-300 mt-1.5 flex-shrink-0">•</span>
+                    <span className="text-gray-500 mt-1.5 flex-shrink-0">•</span>
                     {bullet[langKey]}
                   </li>
                 ))}
@@ -252,7 +252,7 @@ function WorkExperience(props: Props) {
 
               <div className="flex flex-wrap gap-2 mt-2">
                 {exp.tech.map((t) => (
-                  <span key={t} className={`px-2 py-0.5 border border-gray-200 rounded ${fontConfig.getTechTag(language)} text-gray-400 font-mono`}>
+                  <span key={t} className={`px-2 py-0.5 border border-gray-200 rounded ${fontConfig.getTechTag(language)} text-gray-500 font-mono`}>
                     {t}
                   </span>
                 ))}

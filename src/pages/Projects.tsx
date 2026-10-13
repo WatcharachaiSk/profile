@@ -100,6 +100,8 @@ function Projects(props: Props) {
   const [zoomedImageIndex, setZoomedImageIndex] = useState<number | null>(null);
   const zoomScrollRef = useRef<HTMLDivElement>(null);
 
+  const scrollBehavior = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
   useEffect(() => {
     const updatePadding = () => {
       const computedPadding = Math.max(40, (window.innerWidth - 1100) / 2 + 40);
@@ -120,13 +122,17 @@ function Projects(props: Props) {
       const container = zoomScrollRef.current;
       const targetScrollLeft = zoomedImageIndex * container.clientWidth;
       if (Math.abs(container.scrollLeft - targetScrollLeft) > 10) {
-        container.scrollTo({ left: targetScrollLeft, behavior: 'smooth' });
+        container.scrollTo({ left: targetScrollLeft, behavior: scrollBehavior() });
       }
     }
   }, [zoomedImageIndex]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && zoomedImageIndex === null) {
+        closeModal();
+        return;
+      }
       if (zoomedImageIndex === null) return;
       if (e.key === 'ArrowRight') setZoomedImageIndex((prev) => (prev! + 1) % selectedProject!.images!.length);
       if (e.key === 'ArrowLeft') setZoomedImageIndex((prev) => (prev! - 1 + selectedProject!.images!.length) % selectedProject!.images!.length);
@@ -201,19 +207,19 @@ function Projects(props: Props) {
   return (
     <div id="work" className="py-24 max-w-full bg-white relative z-0">
       <section className="px-10 max-w-[1100px] mx-auto mb-12 relative text-center md:text-left z-10">
-        <p className={`section-label ${fontConfig.getLabel(language)} text-gray-400`}>
+        <p className={`section-label ${fontConfig.getLabel(language)} text-gray-500`}>
           {language === Languages.EN ? 'Selected Work' : 'ผลงานที่เลือกสรร'}
         </p>
         <h2 className={`section-title ${fontConfig.getTitle(language)} !mb-0 w-fit mx-auto md:mx-0 text-black`}>
           {language === Languages.EN ? (
             <>
               Projects &<br />
-              <em className="not-italic text-gray-300">Experiments</em>
+              <em className="not-italic text-gray-500">Experiments</em>
             </>
           ) : (
             <>
               โปรเจกต์ &<br />
-              <em className="not-italic text-gray-300">การทดลอง</em>
+              <em className="not-italic text-gray-500">การทดลอง</em>
             </>
           )}
         </h2>
@@ -228,7 +234,16 @@ function Projects(props: Props) {
           {projects.map((project, index) => (
             <div
               key={index}
+              role="button"
+              tabIndex={0}
+              aria-label={`${language === Languages.EN ? 'View detail' : 'ดูรายละเอียด'}: ${project.title.replace('\n', ' ')}`}
               onClick={(e) => openModal(e, project)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openModal(e as unknown as React.MouseEvent, project);
+                }
+              }}
               className="group relative flex-shrink-0 w-[260px] md:w-[300px] cursor-pointer flex flex-col items-center text-center snap-start 
                        bg-white border border-gray-100 rounded-xl p-6 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-10 transform-gpu
                        hover:shadow-[0_40px_80px_rgba(0,0,0,0.12)] hover:-translate-y-4 hover:scale-[1.03] hover:z-20"
@@ -241,7 +256,7 @@ function Projects(props: Props) {
                 />
               </div>
               <div className="flex flex-col items-center px-2">
-                <p className={`${fontConfig.getBadge(language)} text-[10px] tracking-[0.2em] uppercase text-gray-300 font-bold mb-1`}>
+                <p className={`${fontConfig.getBadge(language)} text-[10px] tracking-[0.2em] uppercase text-gray-500 font-bold mb-1`}>
                   {project.tag}
                 </p>
                 <h3
@@ -249,7 +264,7 @@ function Projects(props: Props) {
                 >
                   {project.title}
                 </h3>
-                <p className={`${fontConfig.getCardDesc(language)} text-[13px] text-gray-400 leading-relaxed line-clamp-2 px-2`}>{project.desc}</p>
+                <p className={`${fontConfig.getCardDesc(language)} text-[13px] text-gray-500 leading-relaxed line-clamp-2 px-2`}>{project.desc}</p>
                 <div className="mt-8 transition-all duration-300 group-hover:scale-110">
                   <span className="bg-black text-white px-6 py-2 rounded-full text-[11px] font-bold tracking-wider hover:bg-gray-800 transition-colors inline-flex items-center gap-1 uppercase">
                     {language === Languages.EN ? 'View Detail' : 'ดูรายละเอียด'}
@@ -268,11 +283,16 @@ function Projects(props: Props) {
           <div className="fixed inset-0 z-[200] flex items-center justify-center px-4 md:px-6 py-6 md:py-10 transition-opacity duration-300 ease-out">
             <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={closeModal} />
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.title.replace('\n', ' ')}
               className="relative bg-white w-full max-w-5xl max-h-full overflow-y-auto rounded-xl md:rounded-xl shadow-2xl flex flex-col transition-all duration-500"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={closeModal}
+                autoFocus
+                aria-label={language === Languages.EN ? 'Close' : 'ปิด'}
                 className="absolute top-6 right-6 z-50 w-12 h-12 bg-gray-50 border border-gray-100 hover:bg-gray-100 hover:scale-110 hover:shadow-md rounded-full flex items-center justify-center text-black transition-all shadow-sm font-light text-2xl"
               >
                 ✕
@@ -282,7 +302,7 @@ function Projects(props: Props) {
               <div className="p-8 md:p-16 pb-8">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 text-center md:text-left">
                   <div className="flex-1 space-y-4">
-                    <p className={`${fontConfig.getBadge(language)} text-[11px] tracking-[0.3em] uppercase text-gray-300 font-black`}>
+                    <p className={`${fontConfig.getBadge(language)} text-[11px] tracking-[0.3em] uppercase text-gray-500 font-black`}>
                       {selectedProject.tag}
                     </p>
                     <h2 className={`font-serif ${fontConfig.getTitle(language)} !text-4xl md:!text-6xl leading-none text-black`}>
@@ -312,10 +332,10 @@ function Projects(props: Props) {
 
               {/* Gallery Section (Bottom) */}
               <div className="px-8 md:px-16 pb-16">
-                <h3 className="text-[13px] font-black text-gray-200 uppercase tracking-[0.2em] mb-10 text-center md:text-left">Screenshots</h3>
+                <h3 className="text-[13px] font-black text-gray-500 uppercase tracking-[0.2em] mb-10 text-center md:text-left">Screenshots</h3>
                 {selectedProject.images && <ThreeDSlider images={selectedProject.images} onImageClick={(index) => setZoomedImageIndex(index)} />}
                 <div className="mt-12 text-center">
-                  <p className="text-[12px] text-gray-400 italic">
+                  <p className="text-[12px] text-gray-500 italic">
                     {language === Languages.EN ? 'Tap central image to zoom' : 'แตะรูปตรงกลางเพื่อขยายภาพ'}
                   </p>
                 </div>
@@ -353,7 +373,7 @@ function Projects(props: Props) {
                 className="absolute left-6 md:left-12 w-14 h-14 hidden md:flex items-center justify-center bg-white/5 hover:bg-white/10 hover:scale-110 rounded-full text-white/50 hover:text-white transition-all z-[350] text-3xl"
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (zoomScrollRef.current) zoomScrollRef.current.scrollBy({ left: -window.innerWidth, behavior: 'smooth' });
+                  if (zoomScrollRef.current) zoomScrollRef.current.scrollBy({ left: -window.innerWidth, behavior: scrollBehavior() });
                 }}
               >
                 ‹
@@ -362,7 +382,7 @@ function Projects(props: Props) {
                 className="absolute right-6 md:right-12 w-14 h-14 hidden md:flex items-center justify-center bg-white/5 hover:bg-white/10 hover:scale-110 rounded-full text-white/50 hover:text-white transition-all z-[350] text-3xl"
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (zoomScrollRef.current) zoomScrollRef.current.scrollBy({ left: window.innerWidth, behavior: 'smooth' });
+                  if (zoomScrollRef.current) zoomScrollRef.current.scrollBy({ left: window.innerWidth, behavior: scrollBehavior() });
                 }}
               >
                 ›
