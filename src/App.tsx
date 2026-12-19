@@ -7,7 +7,7 @@ import HomePage from './pages/home/HomePage';
 import { SelectChangeEvent } from '@mui/material';
 import AboutMe from './pages/AboutMe';
 import WorkExperience from './pages/WorkExperience';
-import Projects from './pages/Projects';
+// import Projects from './pages/Projects';
 // import Cards from './pages/Cards';
 import Skillset from './pages/Skillset';
 import { ScrollEnum } from './enums/scroll.enum';
@@ -204,7 +204,7 @@ function App() {
         </div>
 
         <div className="reveal">
-          <Projects language={language} />
+          {/* <Projects language={language} /> */}
         </div>
 
         <div className="reveal reveal-delay-1">
